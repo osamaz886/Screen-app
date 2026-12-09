@@ -13,6 +13,11 @@ jobs:
       - name: Unzip project
         run: unzip -q ScreenApp.zip -d proj
 
+      - name: Add JitPack repository
+        run: |
+          sed -i 's|repositories { google(); mavenCentral() }|repositories { google(); mavenCentral(); maven { url = uri("https://jitpack.io") } }|' proj/ScreenApp/settings.gradle.kts
+          grep -n jitpack proj/ScreenApp/settings.gradle.kts
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
